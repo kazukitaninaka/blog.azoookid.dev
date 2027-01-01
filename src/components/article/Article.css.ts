@@ -17,12 +17,21 @@ export const imgWrapper = style({
   position: "relative",
 });
 
-export const listParent = style({
-  listStylePosition: "inside",
+export const li = style({
+  selectors: {
+    "& + &": {
+      marginTop: "0.5em",
+    },
+  },
 });
 
-export const li = style({
-  paddingLeft: "0.5em",
+export const listParent = style({
+  paddingLeft: "1.5em",
+  selectors: {
+    [`${li} > &`]: {
+      marginTop: "0.25em",
+    },
+  },
 });
 
 export const h2 = style({
