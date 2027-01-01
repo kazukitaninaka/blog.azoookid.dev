@@ -1,0 +1,6 @@
+packages:
+  - "."
+minimumReleaseAge: 4320
+savePrefix: ""
+allowBuilds:
+  esbuild: false
