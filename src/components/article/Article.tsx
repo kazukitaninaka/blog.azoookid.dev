@@ -2,11 +2,6 @@ import Tags from "../common/Tags";
 import * as styles from "./Article.css";
 import ReactMarkdown, { Components } from "react-markdown";
 import Image from "next/image";
-import { PropsWithChildren } from "react";
-import {
-  OrderedListProps,
-  UnorderedListProps,
-} from "react-markdown/lib/ast-to-react";
 import remarkGfm from "remark-gfm";
 import Link from "next/link";
 import AdjacentArticles from "./AdjacentArticles";
@@ -23,19 +18,6 @@ type Props = {
     nextArticle: Article | null;
     prevArticle: Article | null;
   };
-};
-
-const generateListValues = (
-  ulOrOl: PropsWithChildren<UnorderedListProps | OrderedListProps>
-) => {
-  const listValues = ulOrOl.node.children
-    .filter((li) => li.type === "element")
-    .map((li) => {
-      if (li.type === "element" && li.children[0].type === "text") {
-        return li.children[0].value;
-      }
-    });
-  return listValues;
 };
 
 const components: Components = {
@@ -77,32 +59,9 @@ const components: Components = {
     }
     return <p>{paragraph.children}</p>;
   },
-  ul: (ul) => {
-    const listValues = generateListValues(ul);
-
-    return (
-      <ul className={styles.listParent}>
-        {listValues.map((value, i) => (
-          <li key={`${value}-${i}`} className={styles.li}>
-            {value}
-          </li>
-        ))}
-      </ul>
-    );
-  },
-  ol: (ol) => {
-    const listValues = generateListValues(ol);
-
-    return (
-      <ol className={styles.listParent}>
-        {listValues.map((value, i) => (
-          <li key={`${value}-${i}`} className={styles.li}>
-            {value}
-          </li>
-        ))}
-      </ol>
-    );
-  },
+  ul: ({ children }) => <ul className={styles.listParent}>{children}</ul>,
+  ol: ({ children }) => <ol className={styles.listParent}>{children}</ol>,
+  li: ({ children }) => <li className={styles.li}>{children}</li>,
   h2: (h2) => {
     return <h2 className={styles.h2}>{h2.children[0]}</h2>;
   },
